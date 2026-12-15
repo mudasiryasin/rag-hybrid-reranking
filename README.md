@@ -48,7 +48,7 @@ flowchart LR
 | Final order decided by | Similarity of two separately made vectors | A model that reads the question and passage together |
 | Local models | One | Two |
 
-**Expected trade-offs, to be tested in the evaluation:**
+**Trade-offs expected before testing** (the first one did not show up in our evaluation; see [Results](#results)):
 
 - **Better** at exact terms such as function names, and at putting the best passage first.
 - **Slower.** Retrieval took about 5 seconds per question on an old 2-core laptop, almost all of it reranking. Vector search alone took about 0.05 seconds.
@@ -98,6 +98,22 @@ Real saved runs are in [`examples/`](examples/):
 - `q11-unanswerable.md`: a question the documents cannot answer.
 - `reranking-changes-order.md`: a retrieve-only run in which reranking moves the third fused result to first place.
 
+## Results
+
+Both systems answered the same 12 frozen questions with the same language model. The full results are in [`results/`](results/), starting with [`FINDINGS.md`](results/FINDINGS.md).
+
+| Measure | RAG A: Standard Vector | RAG B: Hybrid with Reranking |
+|---|---|---|
+| Section hit@1 | 100% | 90% |
+| Section MRR | 1.000 | 0.933 |
+| Evidence hit@5 | 100% | 90% |
+| Evidence MRR | 0.933 | 0.900 |
+| Answers correct (AI-assisted check) | 10/10 | 10/10 |
+| Unanswerable questions declined | 2/2 | 2/2 |
+| Median retrieval time | 46 ms | 5.03 s |
+
+**RAG B did not beat RAG A on this small test.** The documents are well organised, and vector search alone already found the right section first every time. With only 10 answerable questions, one question changes a hit rate by 10 points.
+
 ## Test
 
 ```text
@@ -146,6 +162,7 @@ corpus/          documents, clean text, chunks and checksums
 index/           prebuilt vector index
 eval/            12 evaluation questions, frozen before this system was built
 examples/        traces of real runs
+results/         evaluation of both systems
 tests/           automated tests
 ```
 
