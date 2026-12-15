@@ -2,7 +2,7 @@
 
 A question-answering system over 30 pages of the official Python 3.13 documentation. It searches by keyword and by meaning at the same time, merges the two result lists, and has a second model re-check the best candidates. A language model then answers from the top 5 passages only, with sources.
 
-This is a multi-stage form of Retrieval-Augmented Generation (RAG). A companion project, *RAG A: Standard Vector*, uses the same documents, chunks, embedding model, prompt and language model, so the two differ only in how they retrieve.
+This is a multi-stage form of Retrieval-Augmented Generation (RAG). A companion project, [RAG A: Standard Vector](https://github.com/mudasiryasin/rag-standard-vector), uses the same documents, chunks, embedding model, prompt and language model, so the two differ only in how they retrieve.
 
 ## How it works
 
@@ -59,6 +59,7 @@ flowchart LR
 You need [uv](https://docs.astral.sh/uv/) and internet access. uv installs Python 3.13 if it is missing. A GPU is not needed.
 
 ```text
+git clone https://github.com/mudasiryasin/rag-hybrid-reranking.git
 cd rag-hybrid-reranking
 uv sync
 ```
